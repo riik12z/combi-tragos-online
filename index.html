@@ -11,14 +11,14 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121215;--card:#1c1c21;--tx:#f1efea;--mut:#a3a2a9;--ac:#f1efea;--ac2:#2a2a31;--bd:#34343b;--sp:#ff6a50;--sp2:#2fd0c4}}
 :root[data-theme="dark"]{--bg:#121215;--card:#1c1c21;--tx:#f1efea;--mut:#a3a2a9;--ac:#f1efea;--ac2:#2a2a31;--bd:#34343b;--sp:#ff6a50;--sp2:#2fd0c4}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 header{max-width:1000px;margin:0 auto;padding:26px 20px 6px}
 h1{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 header p{margin:4px 0 0;color:var(--mut);font-size:.85rem}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);z-index:10;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;padding:7px 2px;cursor:pointer;border-radius:8px}
-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-nav small{font-size:.66rem;letter-spacing:.02em}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--card);border-top:1px solid var(--bd);z-index:10;padding:6px 6px calc(14px + env(safe-area-inset-bottom,0px));-webkit-user-select:none;user-select:none}
+nav button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;min-height:58px;min-width:0;padding:6px 2px;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}nav button:active{background:var(--ac2)}
+nav svg{width:24px;height:24px;flex:none;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav small{font-size:.7rem;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 nav button.on{color:var(--tx);background:var(--ac2)}
 main{max-width:1000px;margin:0 auto;padding:8px 20px 24px}
 main.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;align-items:start}
@@ -50,14 +50,14 @@ main.grid>.full{grid-column:1/-1;max-width:640px}
 .card li .sub{display:block}
 @media (min-width:760px){
  body{padding-bottom:0;padding-left:calc(200px + env(safe-area-inset-left,0px))}
- nav{top:0;right:auto;width:200px;flex-direction:column;gap:2px;border-top:0;border-right:1px solid var(--bd);padding:28px 10px;padding-left:calc(10px + env(safe-area-inset-left,0px))}
- nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px}
+ nav{display:flex;top:0;right:auto;width:200px;flex-direction:column;gap:2px;border-top:0;border-right:1px solid var(--bd);padding:28px 10px;padding-left:calc(10px + env(safe-area-inset-left,0px))}
+ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px;min-height:0}
  nav small{font-size:.88rem}
 }
 @media (orientation:landscape) and (max-height:520px){
  body{padding-bottom:0;padding-left:calc(76px + env(safe-area-inset-left,0px))}
- nav{left:0;top:0;right:auto;bottom:0;width:76px;flex-direction:column;justify-content:center;border-top:0;border-right:1px solid var(--bd);padding:6px 4px;padding-left:calc(4px + env(safe-area-inset-left,0px))}
- nav button{flex:none;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px}
+ nav{display:flex;left:0;top:0;right:auto;bottom:0;width:76px;flex-direction:column;justify-content:center;border-top:0;border-right:1px solid var(--bd);padding:6px 4px;padding-left:calc(4px + env(safe-area-inset-left,0px))}
+ nav button{flex:none;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:0}
  nav small{font-size:.62rem}
 }
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
@@ -90,6 +90,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 .sbar input{flex:1;width:auto}.sbar select{width:auto;max-width:46%}
 .lst{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;align-items:start}
 .lst>.intro{grid-column:1/-1}
+.seg{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}.seg .chip{flex:none;white-space:nowrap;padding:9px 14px}
 </style>
 </head>
 <body>
@@ -103,20 +104,22 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 <script>
 const R=(e,n,s,i,p)=>({e,n,s,i,p});
 const DATA={};
-const BASES={Vodka:'vodka',Ron:'ron',Tequila:'tequila',Ginebra:'ginebra',Whisky:'whisky',Pisco:'pisco'};
-const MIX={'Ninguno (solo)':0,'Jugo de naranja':'jugo de naranja','Jugo de piña':'jugo de piña','Jugo de arándano':'jugo de arándano','Cola':'cola','Agua tónica':'agua tónica','Bebida energética':'energética','Isotónica':'isotónica','Limonada':'limonada','Ginger ale':'ginger ale'};
+const BASES={Vodka:'vodka',Ron:'ron',Tequila:'tequila',Ginebra:'ginebra',Whisky:'whisky',Pisco:'pisco',Mezcal:'mezcal','Brandy o cognac':'brandy',Cachaça:'cachaça'};
+const MIX={'Ninguno (solo)':0,'Jugo de naranja':'jugo de naranja','Jugo de piña':'jugo de piña','Jugo de arándano':'jugo de arándano','Cola':'cola','Agua tónica':'agua tónica','Bebida energética':'energética','Isotónica':'isotónica','Limonada':'limonada','Ginger ale':'ginger ale','Jugo de manzana':'jugo de manzana','Jugo de maracuyá':'jugo de maracuyá','Ginger beer':'ginger beer','Agua con gas':'agua con gas','Té helado':'té helado'};
 const EXTRA=['Ninguno','Jugo de limón','Jarabe o miel','Menta','Granadina','Licor de chocolate','Crema de coco'];
 const RIM=['Sin borde','Sal','Azúcar','Chocolate/cacao','Canela con azúcar','Gomitas de adorno'];
 const MARCAS={
-alc:{Vodka:['Absolut','Smirnoff','Grey Goose','Stolichnaya'],Ron:['Bacardí','Havana Club','Captain Morgan','Flor de Caña'],Tequila:['José Cuervo','Jimador','Patrón','Don Julio'],Ginebra:['Bombay Sapphire','Tanqueray','Beefeater','Gordon’s'],Whisky:['Jack Daniel’s','Johnnie Walker','Jameson','Chivas Regal'],Pisco:['Capel','Mistral','Alto del Carmen','Control C']},
+alc:{Vodka:['Absolut','Smirnoff','Grey Goose','Stolichnaya'],Ron:['Bacardí','Havana Club','Captain Morgan','Flor de Caña'],Tequila:['José Cuervo','Jimador','Patrón','Don Julio'],Ginebra:['Bombay Sapphire','Tanqueray','Beefeater','Gordon’s'],Whisky:['Jack Daniel’s','Johnnie Walker','Jameson','Chivas Regal'],Pisco:['Capel','Mistral','Alto del Carmen','Control C'],Mezcal:['Montelobos','Del Maguey','400 Conejos'],'Brandy o cognac':['Torres 10','Hennessy','Martell','Courvoisier'],Cachaça:['Pirassununga 51','Ypióca','Leblon']},
 ene:{'Red Bull':['Original','Sin azúcar','Edición Roja (sandía)','Edición Amarilla (tropical)','Edición Azul (arándano)','Edición Verde (kiwi-manzana)'],'Monster':['Original','Ultra White','Ultra Paradise (kiwi-lima)','Ultra Violet (uva)','Mango Loco','Pipeline Punch'],'Burn':['Original','Manzana-kiwi','Tropical'],'Rockstar':['Original','Sin azúcar']},
 iso:{'Gatorade':['Limón-lima','Naranja','Uva','Ponche de frutas','Cool Blue (frambuesa)'],'Powerade':['Mountain Blast (azul)','Naranja','Uva','Frutas tropicales','Limón'],'Aquarius':['Limón','Naranja']},
-jug:{'Del Valle':['Naranja','Durazno','Manzana','Piña'],'Minute Maid':['Naranja','Piña','Manzana'],'Ocean Spray':['Arándano','Arándano-uva','Arándano-piña'],'Tropicana':['Naranja','Piña','Mango']},
-beb:{'Coca-Cola':['Original','Zero'],'Pepsi':['Original','Zero'],'Sprite':['Lima-limón'],'7UP':['Lima-limón'],'Fanta':['Naranja','Uva'],'Schweppes':['Agua tónica','Ginger ale','Citrus'],'Canada Dry':['Ginger ale'],'Fever-Tree':['Tónica Indian','Ginger beer']}};
-const GT={alc:'🥃 Alcohol',ene:'⚡ Energéticas',iso:'💧 Isotónicas',jug:'🍊 Jugos',beb:'🥤 Bebidas y mezcladores'};
+jug:{'Del Valle':['Naranja','Durazno','Manzana','Piña'],'Minute Maid':['Naranja','Piña','Manzana'],'Ocean Spray':['Arándano','Arándano-uva','Arándano-piña'],'Tropicana':['Naranja','Piña','Mango'],'Jumex':['Mango','Durazno','Manzana','Guayaba']},
+beb:{'Coca-Cola':['Original','Zero'],'Pepsi':['Original','Zero'],'Sprite':['Lima-limón'],'7UP':['Lima-limón'],'Fanta':['Naranja','Uva'],'Schweppes':['Agua tónica','Ginger ale','Citrus'],'Canada Dry':['Ginger ale'],'Fever-Tree':['Tónica Indian','Ginger beer'],'Dr Pepper':['Original','Zero']},
+lic:{'Baileys':['Original','Salted Caramel'],'Aperol':['Aperitivo'],'Campari':['Bitter'],'Kahlúa':['Licor de café'],'Cointreau':['Triple sec'],'Disaronno':['Amaretto'],'Malibu':['Ron de coco'],'Jägermeister':['Licor de hierbas'],'Martini':['Rosso','Bianco','Extra Dry'],'Fernet-Branca':['Fernet']},
+cer:{'Corona':['Extra'],'Heineken':['Original','0.0'],'Budweiser':['Original'],'Stella Artois':['Original'],'Guinness':['Draught'],'Freixenet':['Cordon Negro (espumante)'],'Moët & Chandon':['Brut Impérial (champán)'],'Chandon':['Brut (espumante)']}};
+const GT={alc:'🥃 Alcohol',ene:'⚡ Energéticas',iso:'💧 Isotónicas',jug:'🍊 Jugos',beb:'🥤 Bebidas y mezcladores',lic:'🍸 Licores y aperitivos',cer:'🍺 Cervezas y espumantes'};
 function marcas(){return '<p class="intro">Marcas reales y sabores habituales. Pueden variar según el país y la disponibilidad.</p>'+Object.keys(MARCAS).map(g=>`<details class="card"><summary><span class="nm"><span class=\"em\">${GT[g].split(' ')[0]}</span>${GT[g].split(' ').slice(1).join(' ')}</span></summary><div class="body">${Object.entries(MARCAS[g]).map(([m,s])=>`<h4>${m}</h4><ul>${(Array.isArray(s)?s:[]).map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></details>`).join('')}
 const fl=(g,re)=>{const o=[];for(const[m,s]of Object.entries(MARCAS[g]))s.forEach(x=>{if(!re||re.test(m+' '+x))o.push(m+' '+x)});return o};
-const MIXQ={'Jugo de naranja':()=>fl('jug',/naranja/i),'Jugo de piña':()=>fl('jug',/piña/i),'Jugo de arándano':()=>fl('jug',/arándano/i),'Cola':()=>fl('beb',/coca|pepsi/i),'Agua tónica':()=>fl('beb',/tónica/i),'Bebida energética':()=>fl('ene'),'Isotónica':()=>fl('iso'),'Limonada':()=>fl('beb',/lima-limón/i),'Ginger ale':()=>fl('beb',/ginger/i)};
+const MIXQ={'Jugo de naranja':()=>fl('jug',/naranja/i),'Jugo de piña':()=>fl('jug',/piña/i),'Jugo de arándano':()=>fl('jug',/arándano/i),'Cola':()=>fl('beb',/coca|pepsi/i),'Agua tónica':()=>fl('beb',/tónica/i),'Bebida energética':()=>fl('ene'),'Isotónica':()=>fl('iso'),'Limonada':()=>fl('beb',/lima-limón/i),'Ginger ale':()=>fl('beb',/ginger/i),'Jugo de manzana':()=>fl('jug',/manzana/i),'Ginger beer':()=>fl('beb',/ginger beer/i)};
 const GOOD={Vodka:['Jugo de naranja','Jugo de arándano','Jugo de piña','Bebida energética','Isotónica','Limonada','Agua tónica'],Ron:['Cola','Jugo de piña','Limonada','Bebida energética','Ginger ale'],Tequila:['Jugo de naranja','Limonada','Jugo de piña','Agua tónica'],Ginebra:['Agua tónica','Limonada','Jugo de arándano','Ginger ale'],Whisky:['Cola','Ginger ale','Limonada'],Pisco:['Limonada','Ginger ale','Jugo de naranja','Jugo de piña']};
 const TIP={'Bebida energética':'Sabores que funcionan: Red Bull Edición Roja (sandía) o Amarilla (tropical) con vodka; Monster Ultra Paradise (kiwi-lima) con ron. Con whisky, mejor evitarla.','Isotónica':'Mejor con vodka o ron: Gatorade Limón-lima, Powerade Mountain Blast (azul) o Gatorade Cool Blue. Agrega limón para equilibrar el dulzor.','Jugo de naranja':'Del Valle o Tropicana Naranja. Con tequila haz un Sunrise; con vodka, un Destornillador.','Jugo de piña':'Del Valle o Minute Maid Piña. Excelente con ron, o con vodka y un toque de limón.','Jugo de arándano':'Ocean Spray Arándano o Arándano-piña. Queda muy bien con vodka o ginebra.','Cola':'Coca-Cola Original con ron o whisky. Zero si prefieres menos azúcar.','Agua tónica':'Schweppes o Fever-Tree Indian. Clásico con ginebra; con vodka queda más ligero.','Limonada':'Sprite o 7UP (lima-limón) con pisco, ron o tequila, con hielo y limón fresco.','Ginger ale':'Canada Dry o Schweppes. Muy buena con whisky, ron o ginebra.'};
 function rec(b,m){const k=MIX[m];if(!k)return `<div class="card" style="padding:12px 16px"><h4>Recomendación</h4><p>Servido solo: usa una marca ${b==='Whisky'||b==='Ron'?'añeja':'de buena calidad'}, con hielo grande o directo de la botella fría.</p></div>`;const g=GOOD[b]||[],ok=g.includes(m);const alt=g.filter(x=>x!==m).slice(0,3).join(', ');return `<div class="card" style="padding:12px 16px"><h4>Recomendación</h4><p><b>${ok?'Combina muy bien':'Combinación atrevida'}:</b> ${b} + ${m.toLowerCase()}. ${ok?'':'Pruébala con poca cantidad y agrega limón.'}</p><p>${TIP[m]||''}</p>${alt?`<p><b>${b} también va bien con:</b> ${alt}.</p>`:''}</div>`}
@@ -158,7 +161,69 @@ Q('🍮','Caramel Martini','Vodka · caramelo · borde de caramelo','40 ml vodka
 Q('🍫','Mudslide','Vodka · Baileys · borde de chocolate','30 ml vodka|30 ml licor de café|30 ml Baileys|Salsa de chocolate','Decora el vaso con chocolate.|Agita con hielo.|Cuela y sirve.'),
 Q('🍓','Daiquiri de frutilla','Ron · frutilla · borde de azúcar','50 ml ron blanco|6 frutillas|20 ml limón|1 taza de hielo','Escarcha con azúcar.|Licúa todo.|Sirve en copa.'),
 Q('🥥','Coco Kiss','Ron de coco · borde de coco rallado','50 ml ron de coco|60 ml jugo de piña|30 ml crema de coco|Coco rallado','Humedece el borde y pásalo por coco rallado.|Agita todo con hielo.|Cuela en el vaso.'),
-Q('🍋','Pisco Sour','Pisco · limón · borde de azúcar','60 ml pisco|30 ml jugo de limón|20 ml jarabe|1 clara de huevo|Amargo','Agita todo sin hielo 10 segundos.|Agrega hielo y agita otra vez.|Cuela y pon 2 gotas de amargo.')
+Q('🍋','Pisco Sour','Pisco · limón · borde de azúcar','60 ml pisco|30 ml jugo de limón|20 ml jarabe|1 clara de huevo|Amargo','Agita todo sin hielo 10 segundos.|Agrega hielo y agita otra vez.|Cuela y pon 2 gotas de amargo.'),
+{h:'🍸 Clásicos que no pueden faltar'},
+Q('🥃','Old Fashioned','Bourbon · azúcar · amargo','60 ml bourbon|1 cubo de azúcar|2 gotas de amargo|Piel de naranja|Hielo grande','Disuelve el azúcar con el amargo y un chorrito de agua.|Agrega el bourbon y el hielo grande.|Revuelve 20 segundos.|Decora con piel de naranja.'),
+Q('🔴','Negroni','Ginebra · Campari · vermut','30 ml ginebra|30 ml Campari|30 ml vermut rojo|Naranja|Hielo','Llena un vaso corto con hielo.|Agrega los tres ingredientes.|Revuelve 20 segundos y decora con naranja.'),
+Q('🍸','Martini seco','Ginebra · vermut seco','60 ml ginebra|10 ml vermut seco|Aceituna o piel de limón|Hielo','Revuelve con hielo 30 segundos.|Cuela en una copa fría.|Decora con la aceituna o el limón.'),
+Q('🍋','Daiquiri','Ron blanco · lima','50 ml ron blanco|25 ml jugo de lima|15 ml jarabe|Hielo','Agita todo con hielo.|Cuela en una copa fría.|Decora con una rodaja de lima.'),
+Q('🍹','Margarita','Tequila · triple sec · lima','50 ml tequila|25 ml triple sec|25 ml jugo de lima|Sal|Hielo','Escarcha el borde con sal.|Agita todo con hielo.|Cuela en la copa.'),
+Q('🥃','Whiskey Sour','Bourbon · limón','50 ml bourbon|25 ml jugo de limón|15 ml jarabe|1 clara de huevo (opcional)','Agita sin hielo 10 segundos.|Agrega hielo y agita otra vez.|Cuela sobre hielo y decora con cereza.'),
+Q('🥤','Cuba Libre','Ron · cola · lima','50 ml ron|150 ml cola|Jugo de ½ lima|Hielo','Llena un vaso alto con hielo.|Agrega ron y lima.|Completa con cola.'),
+Q('🫧','Gin Tonic','Ginebra · tónica','50 ml ginebra|150 ml agua tónica|Rodaja de limón o pepino|Hielo','Llena una copa grande con hielo.|Agrega la ginebra.|Completa con tónica y decora.'),
+Q('🍋','Tom Collins','Ginebra · limón · soda','50 ml ginebra|25 ml jugo de limón|15 ml jarabe|Soda|Hielo','Agrega ginebra, limón y jarabe en un vaso alto con hielo.|Completa con soda.|Revuelve suave.'),
+Q('☕','Espresso Martini','Vodka · licor de café · espresso','40 ml vodka|20 ml licor de café|30 ml espresso frío|3 granos de café','Agita fuerte con hielo.|Cuela en una copa fría.|Decora con los granos.'),
+Q('🥛','White Russian','Vodka · licor de café · crema','45 ml vodka|20 ml licor de café|30 ml crema de leche|Hielo','Pon hielo en un vaso corto.|Agrega vodka y licor.|Vierte la crema encima.'),
+Q('🧊','Long Island Iced Tea','5 licores · limón · cola','15 ml vodka|15 ml ron|15 ml tequila|15 ml ginebra|15 ml triple sec|25 ml jugo de limón|Cola','Llena un vaso alto con hielo.|Agrega los licores y el limón.|Completa con cola.'),
+Q('☕','Irish Coffee','Whisky irlandés · café · crema','40 ml whisky irlandés|120 ml café caliente|1 cdta de azúcar|Crema batida','Disuelve el azúcar en el café.|Agrega el whisky.|Corona con crema batida.'),
+Q('🌰','Amaretto Sour','Amaretto · limón','50 ml amaretto|25 ml jugo de limón|1 cdta de jarabe|Hielo','Agita con hielo.|Cuela sobre hielo.|Decora con cereza.'),
+{h:'🏝️ Tropicales y refrescantes'},
+Q('🍍','Piña Colada','Ron · piña · coco','50 ml ron blanco|60 ml jugo de piña|30 ml crema de coco|1 taza de hielo','Licúa todo hasta que quede cremoso.|Sirve en un vaso grande.|Decora con piña.'),
+Q('🌅','Tequila Sunrise','Tequila · naranja · granadina','50 ml tequila|120 ml jugo de naranja|15 ml granadina|Hielo','Llena un vaso alto con hielo.|Agrega tequila y jugo.|Vierte la granadina por el borde sin revolver.'),
+Q('🌺','Mai Tai','Ron · curaçao · lima','40 ml ron blanco|20 ml ron oscuro|15 ml triple sec|25 ml jugo de lima|10 ml jarabe','Agita todo con hielo.|Cuela sobre hielo picado.|Decora con menta.'),
+Q('🔵','Blue Lagoon','Vodka · curaçao azul · limonada','40 ml vodka|20 ml curaçao azul|120 ml limonada|Hielo','Llena un vaso alto con hielo.|Agrega vodka y curaçao.|Completa con limonada.'),
+Q('🍊','Destornillador','Vodka · naranja','50 ml vodka|150 ml jugo de naranja|Hielo','Llena un vaso alto con hielo.|Agrega el vodka.|Completa con jugo y revuelve.'),
+Q('⛈️','Dark and Stormy','Ron oscuro · ginger beer','50 ml ron oscuro|120 ml ginger beer|Jugo de ½ lima|Hielo','Llena el vaso con hielo.|Agrega ginger beer y lima.|Vierte el ron encima.'),
+Q('🍋','Caipiroska','Vodka · lima · azúcar','50 ml vodka|1 lima en trozos|2 cdtas de azúcar|Hielo','Machaca la lima con azúcar.|Agrega hielo y vodka.|Revuelve bien.'),
+Q('🌼','Hugo Spritz','Flor de saúco · espumante · menta','60 ml licor de flor de saúco|90 ml espumante|Chorro de soda|Menta y lima','Llena una copa con hielo.|Agrega el licor y el espumante.|Completa con soda y decora.'),
+{h:'🥂 Espumantes, vino y cerveza'},
+Q('🥂','Mimosa','Espumante · naranja','75 ml espumante frío|75 ml jugo de naranja','Sirve el jugo en una copa flauta.|Completa con espumante.'),
+Q('🍑','Bellini','Espumante · durazno','100 ml espumante|50 ml pulpa de durazno','Pon la pulpa en la copa.|Completa con espumante y revuelve suave.'),
+Q('🥂','French 75','Ginebra · limón · espumante','30 ml ginebra|15 ml jugo de limón|10 ml jarabe|60 ml espumante','Agita ginebra, limón y jarabe con hielo.|Cuela en copa flauta.|Completa con espumante.'),
+Q('🍷','Sangría','Vino tinto · brandy · frutas','750 ml vino tinto|60 ml brandy|1 naranja|1 manzana|Soda y hielo','Corta la fruta en trozos.|Mezcla vino, brandy y fruta en una jarra.|Enfría 2 horas.|Sirve con hielo y un chorro de soda.'),
+Q('🍷','Tinto de verano','Vino tinto · limonada','100 ml vino tinto|100 ml limonada|Hielo y rodaja de limón','Llena un vaso con hielo.|Agrega el vino.|Completa con limonada.'),
+Q('🍷','Kalimotxo','Vino tinto · cola','100 ml vino tinto|100 ml cola|Hielo','Llena un vaso con hielo.|Agrega el vino y la cola a partes iguales.'),
+Q('🍺','Shandy','Cerveza · limonada','250 ml cerveza fría|150 ml limonada|Rodaja de limón','Sirve la cerveza en un vaso grande.|Completa con limonada.|Decora con limón.')
+]};
+DATA.sin={t:'🥤 Sin alcohol',d:'Mocktails, jugos, energéticas e isotónicas y refrescos sin alcohol.',r:[
+{h:'🍹 Mocktails'},
+Q('🌿','Virgin Mojito','Menta · lima · soda','6 hojas de menta|Jugo de 1 lima|2 cdtas de azúcar|Soda|Hielo','Presiona la menta con azúcar y lima.|Agrega hielo.|Completa con soda y revuelve.'),
+Q('🍒','Shirley Temple','Ginger ale · granadina','150 ml ginger ale|15 ml granadina|Jugo de ½ lima|Cereza|Hielo','Llena un vaso con hielo.|Agrega ginger ale y lima.|Vierte la granadina y decora con cereza.'),
+Q('🍍','Piña Colada sin alcohol','Piña · coco','120 ml jugo de piña|60 ml crema de coco|1 taza de hielo','Licúa todo.|Sirve en un vaso grande.|Decora con piña.'),
+Q('🍊','Cinderella','Naranja · piña · limón','60 ml jugo de naranja|60 ml jugo de piña|30 ml jugo de limón|15 ml granadina|Soda','Agita los jugos con hielo.|Cuela en un vaso alto con hielo.|Agrega la granadina y completa con soda.'),
+Q('🍓','Mojito de frutilla','Frutilla · menta · lima','5 frutillas|6 hojas de menta|Jugo de 1 lima|Soda|Hielo','Machaca frutillas y menta.|Agrega lima y hielo.|Completa con soda.'),
+Q('🫐','Mocktail de arándano','Arándano · tónica','100 ml jugo de arándano|100 ml agua tónica|Jugo de ½ lima|Hielo','Llena un vaso con hielo.|Agrega el jugo y la lima.|Completa con tónica.'),
+Q('🍅','Virgin Mary','Tomate · limón · especias','150 ml jugo de tomate|Jugo de ½ limón|Tabasco y Worcestershire|Sal de apio|Hielo','Escarcha el borde con sal de apio.|Agrega hielo, tomate y limón.|Sazona y decora con apio.'),
+Q('🫚','Ginger Mule sin alcohol','Ginger beer · lima · menta','150 ml ginger beer|Jugo de ½ lima|Menta|Hielo','Llena un vaso con hielo.|Agrega lima y menta.|Completa con ginger beer.'),
+{h:'🍊 Jugos y licuados'},
+Q('🍊','Jugo de naranja natural','Recién exprimido','4 naranjas|Hielo (opcional)','Corta las naranjas por la mitad.|Exprime y cuela.|Sirve frío.'),
+Q('🥬','Jugo verde','Manzana · pepino · espinaca','1 manzana verde|1 pepino|1 puñado de espinaca|Jugo de ½ limón|200 ml de agua','Licúa todo 40 segundos.|Cuela si lo quieres más suave.|Sirve con hielo.'),
+Q('🍓','Smoothie de frutilla','Frutilla · plátano · yogur','1 taza de frutillas|1 plátano|150 ml de leche o yogur|Hielo','Licúa todo hasta que quede suave.|Sirve de inmediato.'),
+Q('🥭','Smoothie de mango','Mango · naranja · yogur','1 mango|150 ml jugo de naranja|½ taza de yogur|Hielo','Licúa todo.|Sirve frío.'),
+Q('🍌','Batido de plátano y avena','Plátano · avena · miel','1 plátano|200 ml de leche|2 cdas de avena|1 cdta de miel','Licúa todo 30 segundos.|Sirve de inmediato.'),
+Q('🍍','Jugo tropical','Piña · maracuyá · naranja','1 taza de piña|1 maracuyá|100 ml jugo de naranja|Hielo','Licúa todo.|Cuela si quieres sin semillas.|Sirve con hielo.'),
+{h:'⚡ Energéticas e isotónicas'},
+Q('🍋','Energética con limón y menta','Energética · limón · menta','150 ml de bebida energética|Jugo de ½ limón|Menta|Hielo','Presiona la menta en el vaso.|Agrega hielo y limón.|Completa con la energética.'),
+Q('🍍','Energética tropical','Red Bull amarilla · piña','100 ml Red Bull Edición Amarilla (tropical)|60 ml jugo de piña|Hielo','Llena un vaso con hielo.|Agrega el jugo.|Completa con la energética.'),
+Q('🍊','Energética con naranja','Energética · naranja','100 ml de bebida energética|100 ml jugo de naranja|Hielo','Llena un vaso con hielo.|Agrega el jugo.|Completa con la energética.'),
+Q('💧','Isotónica casera','Agua · limón · miel · sal','500 ml de agua|Jugo de 1 limón|1 cda de miel|1 pizca de sal','Mezcla todo hasta disolver la miel.|Refrigera y sirve frío.'),
+Q('🍇','Isotónica con burbujas','Gatorade Uva · soda','200 ml Gatorade Uva|100 ml de soda|Hielo','Llena un vaso con hielo.|Agrega la isotónica.|Completa con soda.'),
+{h:'🥤 Limonadas y refrescos'},
+Q('🍋','Limonada de menta','Limón · menta · azúcar','Jugo de 4 limones|3 cdas de azúcar|Menta|500 ml de agua|Hielo','Machaca la menta con el azúcar.|Agrega limón y agua.|Revuelve y sirve con hielo.'),
+Q('🥥','Limonada de coco','Limón · crema de coco','Jugo de 3 limones|60 ml crema de coco|2 cdas de azúcar|300 ml de agua con gas|Hielo','Mezcla limón, coco y azúcar.|Agrega hielo.|Completa con agua con gas.'),
+Q('🌸','Limonada rosada','Limonada · granadina','200 ml de limonada|15 ml granadina|Hielo','Llena un vaso con hielo.|Agrega la limonada.|Vierte la granadina encima.'),
+Q('🍑','Té helado de durazno','Té negro · durazno','300 ml de té negro frío|60 ml pulpa de durazno|1 cda de miel|Hielo','Mezcla el té con la pulpa y la miel.|Sirve con hielo.'),
+Q('🥤','Cola con limón','Cola · limón','200 ml cola|Jugo de ½ limón|Hielo','Llena un vaso con hielo.|Agrega la cola.|Exprime el limón.')
 ]};
 DATA.danger={t:'☠️ DANGER',d:'Mezclar alcohol con energética o isotónica enmascara el efecto del alcohol y sube los riesgos. Usa poca cantidad, hidrátate con agua y no conduzcas.',r:[
 {h:'⚡ Alcohol + bebida energética'},
@@ -256,7 +321,7 @@ let POOL=null;
 function pool(){if(POOL)return POOL;POOL=[];let grp='';[...DATA.pre.r,...DATA.danger.r].forEach(r=>{if(r.h){grp=r.h;return}
  const t=r.i.join(' ')+' '+r.s+' '+r.n;let a=0,tot=0;
  r.i.forEach(z=>{const m=z.match(/^(\d+)\s*ml/);if(!m)return;const v=+m[1];tot+=v;
-  if(/whisky|vodka|\bron\b|tequila|ginebra|pisco|brandy|cognac|cacha[cç]a|absenta|j[aä]germ|jack daniel/i.test(z))a+=v;
+  if(/whisky|vodka|\bron\b|tequila|ginebra|pisco|brandy|cognac|cacha[cç]a|absenta|j[aä]germ|jack daniel|bourbon|mezcal/i.test(z))a+=v;
   else if(/campari|vermut|drambuie|amaretto|fernet|licor|aperol|lillet|baileys|triple sec/i.test(z))a+=v*.6;
   else if(/pipe[ñn]o|espumante/i.test(z))a+=v*.2});
  const q=tot?a/tot:0,L=q>=.8?4:q>=.6?3:q>=.4?2:q>=.2?1:0;
@@ -278,20 +343,21 @@ function renderProfiles(open){refreshPB();
 }
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 const S=d=>'<svg viewBox="0 0 24 24">'+d+'</svg>';
-const IC={pre:'🍸',danger:'⚠️',comunidad:'👥',marcas:'🏷️',crea:'➕',guardados:'🔖'};
-const tabs=['pre','danger','comunidad','marcas','crea','guardados'];
-const names={...Object.fromEntries(Object.entries(DATA).map(([k,v])=>[k,v.t])),marcas:'🏷️ Marcas',crea:'✨ Crear',comunidad:'👥 Comunidad',guardados:'💾 Guardados'};
+const GRP=['pre','sin','danger'],GN={pre:'⭐ Selección',sin:'🥤 Sin alcohol',danger:'☠️ Danger'};
+const segHtml=k=>'<div class="seg">'+GRP.map(x=>`<button type="button" class="chip${x===k?' on':''}" onclick="show('${x}')">${GN[x]}</button>`).join('')+'</div>';
+const TABS=[['pre','Tragos','<path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/>'],['marcas','Marcas','<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>'],['comunidad','Comunidad','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4 1.8 4 4.5"/>'],['crea','Crear','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],['guardados','Guardados','<path d="M6 3h12v18l-6-4-6 4z"/>']];
+const VALID=[...GRP,'marcas','comunidad','crea','guardados'];
 function card(r){if(r.h)return `<h4 class="grp">${r.h.replace(/^([^A-Za-z\u00C0-\u00FF]+)/,'<span class=\"em\">$1</span>')}</h4>`;return `<details class="card"><summary><span class="em">${r.e}</span><span class="nm">${r.n}<span class="sub">${r.s}</span></span></summary><div class="body"><h4>Ingredientes</h4><ul>${r.i.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Paso a paso</h4><ol>${r.p.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`}
 const sel=(id,l,o)=>`<div><label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`;
 function show(k){CUR=k;
- [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));
- try{location.hash=k}catch(e){}
+ [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.k===(GRP.includes(k)?'pre':k)));
+ try{history.replaceState(null,'','#'+k)}catch(e){}
  if(k==='perfiles'){renderProfiles()}else if(k==='comunidad'){renderCommunity()}else if(k==='guardados'){renderSaved()}else if(k==='marcas'){main.innerHTML=marcas()}else if(k==='crea'){
   main.innerHTML=`<p class="intro">Elige tus ingredientes y te armamos la receta con el paso a paso.</p><div class="f">${sel('b','Alcohol base',Object.keys(BASES))}<div id="bm"></div>${sel('m','Mezcla',Object.keys(MIX))}<div id="mm"></div><div id="hint"></div>${sel('x','Extra',EXTRA)}${sel('r','Borde del vaso',RIM)}${sel('g','Vaso',['Vaso alto','Vaso corto','Copa'])}<div><label for="tn">Nombre del trago (opcional)</label><input id="tn" maxlength="40" placeholder="Ej: Mi Sunrise"></div><div><label for="cn">Nombre del creador</label><input id="cn" maxlength="30" placeholder="Tu nombre" value="${esc(lsGet('tragos:creator'))}"></div></div><button class="go" id="go">Crear mi trago</button><div id="out" style="margin-top:14px"></div>`;
   const $=id=>document.getElementById(id);const fB=()=>{$('bm').innerHTML=sel('bb','Marca de '+$('b').value.toLowerCase(),['Cualquier marca',...MARCAS.alc[$('b').value]])};const fM=()=>{const o=MIXQ[$('m').value];const l=o?o():[];$('mm').innerHTML=l.length?sel('mm2','Marca y sabor',['Sin preferencia',...l]):'';$('hint').innerHTML=rec($('b').value,$('m').value)};$('b').onchange=()=>{fB();fM()};$('m').onchange=fM;fB();fM();
   document.getElementById('go').onclick=build;
  } else {
-  const d=DATA[k];main.innerHTML=`<p class="intro">${d.d} Toca un trago para ver los pasos.</p>`+searchBar('d',1)+d.r.map(card).join('');G('dq').oninput=()=>{const q=G('dq').value;main.querySelectorAll('details.card').forEach(c=>{c.style.display=match(q,'trago',c.querySelector('.nm').textContent,'')?'':'none'})};
+  const d=DATA[k];main.innerHTML=segHtml(k)+`<p class="intro">${d.d} Toca un trago para ver los pasos.</p>`+searchBar('d',1)+d.r.map(card).join('');G('dq').oninput=()=>{const q=G('dq').value;main.querySelectorAll('details.card').forEach(c=>{c.style.display=match(q,'trago',c.querySelector('.nm').textContent,'')?'':'none'})};
  }
  main.className=k==='crea'?'narrow':'grid';window.scrollTo(0,0);
 }
@@ -316,9 +382,9 @@ function build(){
  const warn=en?'<h4>Ojo</h4><p>Mezclar alcohol con energética o isotónica puede enmascarar el efecto del alcohol. Usa menos cantidad y bebe agua entre tragos.</p>':'';
  document.getElementById('out').innerHTML=card({e:'✨',n:nm,s:'Tu creación',i:ing,p:st}).replace('<details','<details open')+rec(b,m)+warn+'<button class="go" id="sv" style="margin-top:12px">Guardar con imagen</button><div id="svo"></div>';LAST={n:G('tn').value.trim()||nm,s:nm,i:ing,p:st,c:G('cn').value.trim()||'Anónimo'};G('sv').onclick=saveLast;
 }
-tabs.forEach(k=>{const b=document.createElement('button');b.innerHTML='<i class="ic">'+IC[k]+'</i><small>'+names[k].split(' ').slice(1).join(' ')+'</small>';b.dataset.k=k;b.onclick=()=>show(k);nav.appendChild(b)});
+TABS.forEach(([k,n,d])=>{const b=document.createElement('button');b.type='button';b.innerHTML=S(d)+'<small>'+n+'</small>';b.dataset.k=k;b.onclick=()=>show(k);nav.appendChild(b)});
 let h='';try{h=location.hash.slice(1)}catch(e){}
-show(tabs.includes(h)?h:'pre');G('pb').onclick=()=>show('perfiles');refreshPB();initDb();
+show(VALID.includes(h)?h:'pre');G('pb').onclick=()=>show('perfiles');refreshPB();initDb();
 </script>
 </body>
 </html>

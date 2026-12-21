@@ -30,6 +30,13 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Poner icono
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon-only.png
+          npm install @capacitor/assets --save-dev
+          npx capacitor-assets generate --android --iconBackgroundColor '#17171a' --iconBackgroundColorDark '#17171a'
+
       - name: Compilar APK
         run: |
           cd android

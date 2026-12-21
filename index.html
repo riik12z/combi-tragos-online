@@ -106,7 +106,25 @@ const R=(e,n,s,i,p)=>({e,n,s,i,p});
 const DATA={};
 const BASES={Vodka:'vodka',Ron:'ron',Tequila:'tequila',Ginebra:'ginebra',Whisky:'whisky',Pisco:'pisco',Mezcal:'mezcal','Brandy o cognac':'brandy',Cachaça:'cachaça'};
 const MIX={'Ninguno (solo)':0,'Jugo de naranja':'jugo de naranja','Jugo de piña':'jugo de piña','Jugo de arándano':'jugo de arándano','Cola':'cola','Agua tónica':'agua tónica','Bebida energética':'energética','Isotónica':'isotónica','Limonada':'limonada','Ginger ale':'ginger ale','Jugo de manzana':'jugo de manzana','Jugo de maracuyá':'jugo de maracuyá','Ginger beer':'ginger beer','Agua con gas':'agua con gas','Té helado':'té helado'};
-const EXTRA=['Ninguno','Jugo de limón','Jarabe o miel','Menta','Granadina','Licor de chocolate','Crema de coco'];
+const FD={'Jugo de limón':['20 ml de jugo de limón','Pon el jugo de limón en el fondo del vaso.'],'Jarabe o miel':['10 ml de jarabe o miel','Pon el jarabe o la miel en el fondo del vaso.'],'Menta':['6 hojas de menta','Presiona suavemente la menta en el fondo para liberar el aroma.'],'Granadina':['15 ml de granadina','Vierte la granadina en el fondo del vaso.'],'Licor de chocolate':['30 ml de licor de chocolate','Vierte el licor de chocolate en el fondo del vaso.'],'Crema de coco':['30 ml de crema de coco','Pon la crema de coco en el fondo del vaso.'],'Frutilla macerada':['4 frutillas','Machaca las frutillas con una cucharadita de azúcar en el fondo.']};
+const EXTRA=['Ninguno',...Object.keys(FD)];
+const ICE={'Hielo en cubos':['Hielo en cubos','Llena el vaso con hielo en cubos.'],'Hielo picado':['Hielo picado','Llena el vaso con hielo picado.'],'Hielo grande (esfera)':['Un hielo grande','Pon un hielo grande en el vaso.'],'Hielo triturado (frappé)':['Hielo triturado','Llena el vaso con hielo triturado.'],'Sin hielo':['Sin hielo (ingredientes bien fríos)','Sirve sin hielo: usa ingredientes bien fríos.']};
+const mixOpts=i=>i>1?['Sin otra mezcla',...Object.keys(MIX).slice(1)]:Object.keys(MIX);
+const NW={b:{Vodka:['Polar','Cristal','Tormenta'],Ron:['Pirata','Caribe','Marinero'],Tequila:['Agave','Fiesta','Azteca'],Ginebra:['Jardín','Botánico','Bruma'],Whisky:['Ámbar','Roble','Trueno'],Pisco:['Andino','Inca','Cóndor'],Mezcal:['Humo','Oaxaca','Brasa'],'Brandy o cognac':['Reserva','Noble','Terciopelo'],Cachaça:['Samba','Carnaval','Brasil']},
+m:{'Jugo de naranja':['Atardecer','Sunrise','Mandarina'],'Jugo de piña':['Tropical','Paraíso','Isla'],'Jugo de arándano':['Bosque','Rubí','Cranberry'],'Cola':['Medianoche','Cubano','Cola Loca'],'Agua tónica':['Burbuja','Chispa','Brisa'],'Bebida energética':['Rayo','Turbo','Voltaje'],'Isotónica':['Cancha','Pulso','Oasis'],'Limonada':['Cítrico','Limón','Verano'],'Ginger ale':['Jengibre','Dorado','Chispeante'],'Jugo de manzana':['Huerto','Edén','Cosecha'],'Jugo de maracuyá':['Pasión','Amazonía','Selva'],'Ginger beer':['Mula','Picante','Fuego'],'Agua con gas':['Spritz','Burbuja','Brisa'],'Té helado':['Siesta','Samovar','Calma']},
+e:{'Jugo de limón':['Limón'],'Jarabe o miel':['Dulce','Miel'],'Menta':['Menta','Fresco'],'Granadina':['Rubor','Amanecer'],'Licor de chocolate':['Cacao','Tentación'],'Crema de coco':['Coco','Nube'],'Frutilla macerada':['Frutilla','Fresa'],'Sal':['Costa','Salado'],'Azúcar':['Escarcha','Dulce'],'Chocolate/cacao':['Cacao'],'Canela con azúcar':['Canela','Especias'],'Gomitas de adorno':['Dulcería','Caramelo'],'Hielo grande (esfera)':['Iceberg'],'Hielo triturado (frappé)':['Nieve','Frappé'],'Hielo picado':['Granizado']}};
+function suggestNames(b,ms,ex){
+ const wb=NW.b[b]||[b],wm=ms.flatMap(k=>NW.m[k]||[]),we=ex.flatMap(k=>NW.e[k]||[]),all=[...wb,...wm,...we];
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const suf=['Express','Nocturno','Sunset','Club','Fever','Especial','Real','Mix'],pre=['Noche de','Beso de','Sueño de','Fiebre de','Magia de','Toque de'];
+ const out=new Set();
+ for(let i=0;i<80&&out.size<6;i++){
+  const w1=pick(wb),w2=pick(wm.length?wm:we.length?we:wb),w3=pick(all);
+  const n=[`${w1} ${w2}`,`${pick(pre)} ${w3}`,`${w3} ${pick(suf)}`,`${b.split(' ')[0]} ${w2}`,`${w2} ${pick(suf)}`][i%5];
+  if(w1!==w2&&n.length<=40)out.add(n)
+ }
+ return [...out]
+}
 const RIM=['Sin borde','Sal','Azúcar','Chocolate/cacao','Canela con azúcar','Gomitas de adorno'];
 const MARCAS={
 alc:{Vodka:['Absolut','Smirnoff','Grey Goose','Stolichnaya'],Ron:['Bacardí','Havana Club','Captain Morgan','Flor de Caña'],Tequila:['José Cuervo','Jimador','Patrón','Don Julio'],Ginebra:['Bombay Sapphire','Tanqueray','Beefeater','Gordon’s'],Whisky:['Jack Daniel’s','Johnnie Walker','Jameson','Chivas Regal'],Pisco:['Capel','Mistral','Alto del Carmen','Control C'],Mezcal:['Montelobos','Del Maguey','400 Conejos'],'Brandy o cognac':['Torres 10','Hennessy','Martell','Courvoisier'],Cachaça:['Pirassununga 51','Ypióca','Leblon']},
@@ -353,8 +371,14 @@ function show(k){CUR=k;
  [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.k===(GRP.includes(k)?'pre':k)));
  try{history.replaceState(null,'','#'+k)}catch(e){}
  if(k==='perfiles'){renderProfiles()}else if(k==='comunidad'){renderCommunity()}else if(k==='guardados'){renderSaved()}else if(k==='marcas'){main.innerHTML=marcas()}else if(k==='crea'){
-  main.innerHTML=`<p class="intro">Elige tus ingredientes y te armamos la receta con el paso a paso.</p><div class="f">${sel('b','Alcohol base',Object.keys(BASES))}<div id="bm"></div>${sel('m','Mezcla',Object.keys(MIX))}<div id="mm"></div><div id="hint"></div>${sel('x','Extra',EXTRA)}${sel('r','Borde del vaso',RIM)}${sel('g','Vaso',['Vaso alto','Vaso corto','Copa'])}<div><label for="tn">Nombre del trago (opcional)</label><input id="tn" maxlength="40" placeholder="Ej: Mi Sunrise"></div><div><label for="cn">Nombre del creador</label><input id="cn" maxlength="30" placeholder="Tu nombre" value="${esc(lsGet('tragos:creator'))}"></div></div><button class="go" id="go">Crear mi trago</button><div id="out" style="margin-top:14px"></div>`;
-  const $=id=>document.getElementById(id);const fB=()=>{$('bm').innerHTML=sel('bb','Marca de '+$('b').value.toLowerCase(),['Cualquier marca',...MARCAS.alc[$('b').value]])};const fM=()=>{const o=MIXQ[$('m').value];const l=o?o():[];$('mm').innerHTML=l.length?sel('mm2','Marca y sabor',['Sin preferencia',...l]):'';$('hint').innerHTML=rec($('b').value,$('m').value)};$('b').onchange=()=>{fB();fM()};$('m').onchange=fM;fB();fM();
+  main.innerHTML=`<p class="intro">Elige tus ingredientes y te armamos la receta con el paso a paso. Puedes combinar hasta 3 mezclas.</p><div class="f">${sel('b','Alcohol base',Object.keys(BASES))}<div id="bm"></div>${[1,2,3].map(i=>sel('m'+i,'Mezcla '+i+(i>1?' (opcional)':''),mixOpts(i))+`<div id="mm${i}"></div>`).join('')}<div id="hint"></div><h4 style="margin:6px 0 0">Extras</h4>${sel('x','Fondo del vaso',EXTRA)}${sel('r','Borde del vaso',RIM)}${sel('ic','Hielo',Object.keys(ICE))}${sel('g','Vaso',['Vaso alto','Vaso corto','Copa'])}<div><label for="tn">Nombre del trago (opcional)</label><input id="tn" maxlength="40" placeholder="Ej: Mi Sunrise"><button type="button" class="chip" id="sn" style="margin-top:8px">💡 Nombres recomendados</button><div class="chips" id="ns" style="margin-top:8px"></div></div><div><label for="cn">Nombre del creador</label><input id="cn" maxlength="30" placeholder="Tu nombre" value="${esc(lsGet('tragos:creator'))}"></div></div><button class="go" id="go">Crear mi trago</button><div id="out" style="margin-top:14px"></div>`;
+  const $=id=>document.getElementById(id);
+  const fB=()=>{$('bm').innerHTML=sel('bb','Marca de '+$('b').value.toLowerCase(),['Cualquier marca',...MARCAS.alc[$('b').value]])};
+  const ml=()=>[...new Set([1,2,3].map(i=>$('m'+i).value).filter(m=>MIX[m]))];
+  const fM=i=>{const o=MIXQ[$('m'+i).value];const l=o?o():[];$('mm'+i).innerHTML=l.length?sel('mq'+i,'Marca y sabor (mezcla '+i+')',['Sin preferencia',...l]):''};
+  const fH=()=>{const a=ml();$('hint').innerHTML=a.length?a.map(m=>rec($('b').value,m)).join(''):rec($('b').value,'Ninguno (solo)')};
+  $('b').onchange=()=>{fB();fH()};[1,2,3].forEach(i=>{$('m'+i).onchange=()=>{fM(i);fH()};fM(i)});fB();fH();
+  $('sn').onclick=()=>{const l=suggestNames($('b').value,ml(),[$('x').value,$('r').value,$('ic').value]);$('ns').innerHTML='';l.forEach(n=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=n;c.onclick=()=>{$('tn').value=n;[...$('ns').children].forEach(y=>y.classList.toggle('on',y===c))};$('ns').appendChild(c)})};
   document.getElementById('go').onclick=build;
  } else {
   const d=DATA[k];main.innerHTML=segHtml(k)+`<p class="intro">${d.d} Toca un trago para ver los pasos.</p>`+searchBar('d',1)+d.r.map(card).join('');G('dq').oninput=()=>{const q=G('dq').value;main.querySelectorAll('details.card').forEach(c=>{c.style.display=match(q,'trago',c.querySelector('.nm').textContent,'')?'':'none'})};
@@ -363,24 +387,28 @@ function show(k){CUR=k;
 }
 function build(){
  const v=id=>document.getElementById(id).value;
- const b=v('b'),m=v('m'),x=v('x'),r=v('r'),g=v('g');
- const mx=MIX[m],hasM=mx!==0,en=mx==='energética'||mx==='isotónica';
- const ba=gv('bb'),fv=gv('mm2');const ing=[`50 ml de ${BASES[b]}${ba?' ('+ba+')':''}`];
- if(hasM)ing.push(`${g==='Vaso corto'?90:150} ml de ${fv?fv:mx}`);
- if(x!=='Ninguno')ing.push(x==='Menta'?'6 hojas de menta':x==='Granadina'?'15 ml de granadina':x==='Jugo de limón'?'20 ml de jugo de limón':x==='Jarabe o miel'?'10 ml de jarabe o miel':x==='Licor de chocolate'?'30 ml de licor de chocolate':'30 ml de crema de coco');
- ing.push(g==='Copa'?'Hielo picado para enfriar':'Hielo');
+ const b=v('b'),x=v('x'),r=v('r'),g=v('g'),ic=v('ic');
+ const ms=[];[1,2,3].forEach(i=>{const k=v('m'+i);if(MIX[k]&&!ms.some(o=>o.k===k))ms.push({k,t:MIX[k],f:gv('mq'+i)})});
+ const hasM=ms.length>0,en=ms.some(o=>o.t==='energética'||o.t==='isotónica');
+ const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0];
+ const ba=gv('bb'),ing=[`50 ml de ${BASES[b]}${ba?' ('+ba+')':''}`];
+ const per=hasM?Math.round((g==='Vaso corto'?90:150)/ms.length/5)*5:0;
+ ms.forEach(o=>ing.push(`${per} ml de ${o.f||o.t}`));
+ if(FD[x])ing.push(FD[x][0]);
+ ing.push(ICE[ic][0]);
  if(r!=='Sin borde')ing.push(r==='Gomitas de adorno'?'Gomitas para decorar':'Ingrediente del borde: '+r.toLowerCase());
  const st=[];
  if(r==='Sal'||r==='Azúcar'||r==='Chocolate/cacao'||r==='Canela con azúcar')st.push(`Humedece el borde del vaso con limón o miel y pásalo por ${r==='Sal'?'sal':r==='Azúcar'?'azúcar':r==='Chocolate/cacao'?'cacao en polvo':'canela con azúcar'}.`);
- st.push(g==='Copa'?'Enfría la copa con hielo mientras preparas el trago.':'Llena el vaso con hielo.');
- if(x==='Menta')st.push('Presiona suavemente la menta en el fondo para liberar el aroma.');
- st.push(`Agrega el ${BASES[b]}${x!=='Ninguno'&&x!=='Menta'?' y '+x.toLowerCase():''}.`);
- if(hasM)st.push(`Completa con ${mx} lentamente.`);
+ if(FD[x])st.push(FD[x][1]);
+ st.push(ICE[ic][1]);
+ st.push(`Agrega el ${BASES[b]}.`);
+ if(hasM)st.push(`Completa con ${lst(ms.map(o=>o.t))} lentamente.`);
  st.push(g==='Copa'||!hasM?'Revuelve 20 segundos con una cuchara.':'Revuelve suave para no perder el gas.');
  st.push(r==='Gomitas de adorno'?'Decora con las gomitas.':'Decora con una rodaja de cítrico y sirve de inmediato.');
- const nm=`${b} ${hasM?'con '+mx:'puro'}${x!=='Ninguno'?' y '+x.toLowerCase():''}`;
+ const parts=[...ms.map(o=>o.t),...(x!=='Ninguno'?[x.toLowerCase()]:[])];
+ const nm=`${b}${parts.length?' con '+lst(parts):' puro'}`;
  const warn=en?'<h4>Ojo</h4><p>Mezclar alcohol con energética o isotónica puede enmascarar el efecto del alcohol. Usa menos cantidad y bebe agua entre tragos.</p>':'';
- document.getElementById('out').innerHTML=card({e:'✨',n:nm,s:'Tu creación',i:ing,p:st}).replace('<details','<details open')+rec(b,m)+warn+'<button class="go" id="sv" style="margin-top:12px">Guardar con imagen</button><div id="svo"></div>';LAST={n:G('tn').value.trim()||nm,s:nm,i:ing,p:st,c:G('cn').value.trim()||'Anónimo'};G('sv').onclick=saveLast;
+ document.getElementById('out').innerHTML=card({e:'✨',n:nm,s:'Tu creación',i:ing,p:st}).replace('<details','<details open')+(hasM?ms.map(o=>rec(b,o.k)).join(''):rec(b,'Ninguno (solo)'))+warn+'<button class="go" id="sv" style="margin-top:12px">Guardar con imagen</button><div id="svo"></div>';LAST={n:G('tn').value.trim()||nm,s:nm,i:ing,p:st,c:G('cn').value.trim()||'Anónimo'};G('sv').onclick=saveLast;
 }
 TABS.forEach(([k,n,d])=>{const b=document.createElement('button');b.type='button';b.innerHTML=S(d)+'<small>'+n+'</small>';b.dataset.k=k;b.onclick=()=>show(k);nav.appendChild(b)});
 let h='';try{h=location.hash.slice(1)}catch(e){}
